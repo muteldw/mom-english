@@ -1,0 +1,1248 @@
+{
+ "id": "w3",
+ "week": 3,
+ "date": "2026-11-30",
+ "title": "3주차 · 여유롭게 즐기는 여행",
+ "cats": [
+  {
+   "id": "w3car",
+   "e": "🚗",
+   "n": "렌터카",
+   "role": "렌터카 직원",
+   "s": [
+    [
+     "I booked a small car online.",
+     "인터넷으로 소형차를 예약했어요.",
+     "아이 북트 어 스몰 카 온라인.",
+     "렌터카 카운터에서 예약 확인할 때"
+    ],
+    [
+     "Is insurance included in the price?",
+     "보험이 가격에 포함돼 있나요?",
+     "이즈 인슈어런스 인클루디드 인 더 프라이스?",
+     "요금에 보험이 들었는지 물을 때"
+    ],
+    [
+     "I'd like full insurance, please.",
+     "완전 보험으로 해 주세요.",
+     "아이드 라이크 풀 인슈어런스, 플리즈.",
+     "보험을 고를 때"
+    ],
+    [
+     "Is this an automatic car?",
+     "이거 자동 변속 차인가요?",
+     "이즈 디스 언 오토매틱 카?",
+     "오토 차인지 확인할 때"
+    ],
+    [
+     "Should I return it with a full tank?",
+     "기름을 가득 채워서 반납해야 하나요?",
+     "슈드 아이 리턴 잇 위드 어 풀 탱크?",
+     "반납 조건을 물을 때"
+    ],
+    [
+     "Where is the nearest gas station?",
+     "가장 가까운 주유소가 어디예요?",
+     "웨어 이즈 더 니어리스트 개스 스테이션?",
+     "주유소를 찾을 때"
+    ],
+    [
+     "How do I turn on the GPS?",
+     "내비게이션은 어떻게 켜요?",
+     "하우 두 아이 턴 온 더 지피에스?",
+     "내비 사용법을 물을 때"
+    ],
+    [
+     "There is a scratch here already.",
+     "여기 이미 긁힌 자국이 있어요.",
+     "데어 이즈 어 스크래치 히어 올레디.",
+     "차를 받을 때 흠집을 알릴 때"
+    ],
+    [
+     "Can I park here for free?",
+     "여기 무료로 주차해도 되나요?",
+     "캔 아이 파크 히어 포 프리?",
+     "주차 가능한지 물을 때"
+    ],
+    [
+     "Where do I return the car?",
+     "차는 어디에 반납하나요?",
+     "웨어 두 아이 리턴 더 카?",
+     "반납 장소를 물을 때"
+    ]
+   ],
+   "r": [
+    [
+     "Hello. Do you have a reservation?",
+     "안녕하세요. 예약하셨나요?",
+     [
+      [
+       "I booked a small car online.",
+       "인터넷으로 소형차를 예약했어요."
+      ],
+      [
+       "Softer, please.",
+       "더 부드럽게 해 주세요."
+      ],
+      [
+       "One hot americano, please.",
+       "따뜻한 아메리카노 한 잔 주세요."
+      ]
+     ]
+    ],
+    [
+     "Would you like to add insurance?",
+     "보험을 추가하시겠어요?",
+     [
+      [
+       "I'd like full insurance, please.",
+       "완전 보험으로 해 주세요."
+      ],
+      [
+       "I have three grandchildren.",
+       "손주가 셋 있어요."
+      ],
+      [
+       "Can I taste one?",
+       "하나 맛봐도 돼요?"
+      ]
+     ]
+    ],
+    [
+     "Here are your keys. Any questions?",
+     "열쇠 여기 있습니다. 궁금한 점 있으세요?",
+     [
+      [
+       "Should I return it with a full tank?",
+       "기름을 가득 채워서 반납해야 하나요?"
+      ],
+      [
+       "Chicken, please.",
+       "치킨으로 주세요."
+      ],
+      [
+       "I love your scarf.",
+       "스카프가 정말 예뻐요."
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "w3ship",
+   "e": "🚢",
+   "n": "크루즈 여행",
+   "role": "크루즈 승무원",
+   "s": [
+    [
+     "Where is my cabin?",
+     "제 객실이 어디예요?",
+     "웨어 이즈 마이 캐빈?",
+     "배에 타서 방을 찾을 때"
+    ],
+    [
+     "What time does the ship leave?",
+     "배가 몇 시에 출발해요?",
+     "왓 타임 더즈 더 쉽 리브?",
+     "출항 시간을 물을 때"
+    ],
+    [
+     "When do we need to be back?",
+     "몇 시까지 돌아와야 해요?",
+     "웬 두 위 니드 투 비 백?",
+     "기항지 관광 전에 귀선 시간을 물을 때"
+    ],
+    [
+     "Which deck is the buffet on?",
+     "뷔페는 몇 층 갑판에 있어요?",
+     "위치 덱 이즈 더 버페이 온?",
+     "식당 위치를 물을 때"
+    ],
+    [
+     "I feel a little seasick.",
+     "뱃멀미가 좀 나요.",
+     "아이 필 어 리틀 씨식.",
+     "멀미가 날 때"
+    ],
+    [
+     "Do you have medicine for seasickness?",
+     "멀미약 있나요?",
+     "두 유 해브 메디슨 포 씨식니스?",
+     "멀미약을 찾을 때"
+    ],
+    [
+     "Is there a show tonight?",
+     "오늘 밤에 공연이 있나요?",
+     "이즈 데어 어 쇼 투나잇?",
+     "선상 공연을 물을 때"
+    ],
+    [
+     "Where is the life jacket?",
+     "구명조끼는 어디 있어요?",
+     "웨어 이즈 더 라이프 재킷?",
+     "안전 훈련 때"
+    ],
+    [
+     "Can I get off the ship here?",
+     "여기서 배에서 내려도 되나요?",
+     "캔 아이 겟 오프 더 쉽 히어?",
+     "기항지에서 하선할 때"
+    ],
+    [
+     "The ocean view is amazing.",
+     "바다 경치가 정말 멋져요.",
+     "디 오션 뷰 이즈 어메이징.",
+     "갑판에서 감탄할 때"
+    ]
+   ],
+   "r": [
+    [
+     "Welcome aboard! May I help you?",
+     "승선을 환영합니다! 도와드릴까요?",
+     [
+      [
+       "Where is my cabin?",
+       "제 객실이 어디예요?"
+      ],
+      [
+       "Can I try this on?",
+       "입어 봐도 돼요?"
+      ],
+      [
+       "Please stop here.",
+       "여기서 세워 주세요."
+      ]
+     ]
+    ],
+    [
+     "We arrive in port at nine tomorrow.",
+     "내일 아홉 시에 항구에 도착합니다.",
+     [
+      [
+       "When do we need to be back?",
+       "몇 시까지 돌아와야 해요?"
+      ],
+      [
+       "Less sugar, please.",
+       "설탕 적게 넣어 주세요."
+      ],
+      [
+       "I have nothing to declare.",
+       "신고할 물건이 없어요."
+      ]
+     ]
+    ],
+    [
+     "You look pale. Are you okay?",
+     "안색이 안 좋아 보이세요. 괜찮으세요?",
+     [
+      [
+       "I feel a little seasick.",
+       "뱃멀미가 좀 나요."
+      ],
+      [
+       "I'll take three of these.",
+       "이걸로 세 개 살게요."
+      ],
+      [
+       "What a lovely family!",
+       "가족이 참 보기 좋네요!"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "w3golf",
+   "e": "⛳",
+   "n": "골프",
+   "role": "골프장 직원",
+   "s": [
+    [
+     "I'd like to book a tee time.",
+     "티 타임을 예약하고 싶어요.",
+     "아이드 라이크 투 북 어 티 타임.",
+     "골프 예약할 때"
+    ],
+    [
+     "We are a group of four.",
+     "저희는 네 명이에요.",
+     "위 아 어 그룹 오브 포.",
+     "인원을 말할 때"
+    ],
+    [
+     "Can I rent golf clubs here?",
+     "여기서 골프채를 빌릴 수 있나요?",
+     "캔 아이 렌트 골프 클럽스 히어?",
+     "장비를 빌릴 때"
+    ],
+    [
+     "Do we need a caddie?",
+     "캐디가 꼭 필요한가요?",
+     "두 위 니드 어 캐디?",
+     "캐디 여부를 물을 때"
+    ],
+    [
+     "Can we use a golf cart?",
+     "골프 카트를 탈 수 있나요?",
+     "캔 위 유즈 어 골프 카트?",
+     "카트를 쓰고 싶을 때"
+    ],
+    [
+     "How much is the green fee?",
+     "그린피가 얼마예요?",
+     "하우 머치 이즈 더 그린 피?",
+     "요금을 물을 때"
+    ],
+    [
+     "Where is the first tee?",
+     "1번 홀 티잉 구역이 어디예요?",
+     "웨어 이즈 더 퍼스트 티?",
+     "출발 위치를 찾을 때"
+    ],
+    [
+     "That was a great shot!",
+     "정말 잘 치셨어요!",
+     "댓 워즈 어 그레잇 샷!",
+     "동반자를 칭찬할 때"
+    ],
+    [
+     "I lost my ball over there.",
+     "저쪽에서 공을 잃어버렸어요.",
+     "아이 로스트 마이 볼 오버 데어.",
+     "공을 찾을 때"
+    ],
+    [
+     "Is there a driving range?",
+     "연습장이 있나요?",
+     "이즈 데어 어 드라이빙 레인지?",
+     "연습장을 찾을 때"
+    ]
+   ],
+   "r": [
+    [
+     "Good morning. How can I help you?",
+     "안녕하세요. 무엇을 도와드릴까요?",
+     [
+      [
+       "I'd like to book a tee time.",
+       "티 타임을 예약하고 싶어요."
+      ],
+      [
+       "My bag didn't come out.",
+       "가방이 안 나왔어요."
+      ],
+      [
+       "Is it very oily?",
+       "많이 기름진가요?"
+      ]
+     ]
+    ],
+    [
+     "How many players?",
+     "몇 분이세요?",
+     [
+      [
+       "We are a group of four.",
+       "저희는 네 명이에요."
+      ],
+      [
+       "I'm staying for one week.",
+       "일주일 머물러요."
+      ],
+      [
+       "Keep the change.",
+       "잔돈은 가지세요."
+      ]
+     ]
+    ],
+    [
+     "Do you have your own clubs?",
+     "골프채는 가져오셨어요?",
+     [
+      [
+       "Can I rent golf clubs here?",
+       "여기서 골프채를 빌릴 수 있나요?"
+      ],
+      [
+       "To go, please.",
+       "포장해 주세요."
+      ],
+      [
+       "This is my husband.",
+       "제 남편이에요."
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "w3gift",
+   "e": "🎁",
+   "n": "기념품 가게",
+   "role": "기념품 가게 점원",
+   "s": [
+    [
+     "I'm looking for souvenirs for friends.",
+     "친구들 줄 기념품을 찾고 있어요.",
+     "아임 루킹 포 수비니어스 포 프렌즈.",
+     "가게에 들어가서"
+    ],
+    [
+     "What is popular here?",
+     "여기서 뭐가 인기 있어요?",
+     "왓 이즈 파퓰러 히어?",
+     "인기 상품을 물을 때"
+    ],
+    [
+     "Is this made in this country?",
+     "이거 이 나라에서 만든 거예요?",
+     "이즈 디스 메이드 인 디스 컨트리?",
+     "현지 제품인지 확인할 때"
+    ],
+    [
+     "Do you have a smaller one?",
+     "더 작은 거 있어요?",
+     "두 유 해브 어 스몰러 원?",
+     "크기를 바꾸고 싶을 때"
+    ],
+    [
+     "I need ten of these.",
+     "이걸로 열 개 필요해요.",
+     "아이 니드 텐 오브 디즈.",
+     "여러 개 살 때"
+    ],
+    [
+     "Can you wrap them separately?",
+     "하나씩 따로 포장해 주실래요?",
+     "캔 유 랩 뎀 세퍼릿리?",
+     "선물 포장할 때"
+    ],
+    [
+     "Will this break easily?",
+     "이거 쉽게 깨지나요?",
+     "윌 디스 브레이크 이질리?",
+     "도자기·유리 제품 살 때"
+    ],
+    [
+     "Can I take this on the plane?",
+     "이거 비행기에 가지고 탈 수 있어요?",
+     "캔 아이 테이크 디스 온 더 플레인?",
+     "기내 반입을 물을 때"
+    ],
+    [
+     "How long does this keep?",
+     "이거 얼마나 보관할 수 있어요?",
+     "하우 롱 더즈 디스 킵?",
+     "과자·차 유통기한을 물을 때"
+    ],
+    [
+     "Could I have a few extra bags?",
+     "봉투 몇 개 더 주실래요?",
+     "쿠드 아이 해브 어 퓨 엑스트라 백스?",
+     "나눠 줄 봉투가 필요할 때"
+    ]
+   ],
+   "r": [
+    [
+     "Hi there! Looking for anything special?",
+     "안녕하세요! 특별히 찾으시는 거 있으세요?",
+     [
+      [
+       "I'm looking for souvenirs for friends.",
+       "친구들 줄 기념품을 찾고 있어요."
+      ],
+      [
+       "What time do we land?",
+       "몇 시에 도착해요?"
+      ],
+      [
+       "Where is gate twelve?",
+       "12번 게이트가 어디예요?"
+      ]
+     ]
+    ],
+    [
+     "These cookies are our best seller.",
+     "이 쿠키가 제일 잘 팔려요.",
+     [
+      [
+       "How long does this keep?",
+       "이거 얼마나 보관할 수 있어요?"
+      ],
+      [
+       "I'm here for sightseeing.",
+       "관광하러 왔어요."
+      ],
+      [
+       "Please call the police.",
+       "경찰을 불러 주세요."
+      ]
+     ]
+    ],
+    [
+     "Anything else for you?",
+     "더 필요하신 거 있으세요?",
+     [
+      [
+       "Can you wrap them separately?",
+       "하나씩 따로 포장해 주실래요?"
+      ],
+      [
+       "Is this seat taken?",
+       "이 자리 주인 있어요?"
+      ],
+      [
+       "My shoulders are very stiff.",
+       "어깨가 많이 뭉쳤어요."
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "w3call",
+   "e": "📞",
+   "n": "전화 예약",
+   "role": "식당 예약 담당자",
+   "s": [
+    [
+     "Hello, I'd like to make a reservation.",
+     "여보세요, 예약하고 싶어요.",
+     "헬로, 아이드 라이크 투 메이크 어 레저베이션.",
+     "전화를 걸어 처음 말할 때"
+    ],
+    [
+     "A table for four at seven.",
+     "일곱 시에 네 명 자리요.",
+     "어 테이블 포 포 앳 세븐.",
+     "인원과 시간을 말할 때"
+    ],
+    [
+     "Do you have anything tomorrow evening?",
+     "내일 저녁에 자리 있어요?",
+     "두 유 해브 애니띵 투모로우 이브닝?",
+     "날짜를 물을 때"
+    ],
+    [
+     "My name is Kim, K-I-M.",
+     "제 이름은 김, K-I-M이에요.",
+     "마이 네임 이즈 킴, 케이 아이 엠.",
+     "이름 철자를 불러 줄 때"
+    ],
+    [
+     "Could you speak a little louder?",
+     "조금 크게 말씀해 주실래요?",
+     "쿠드 유 스피크 어 리틀 라우더?",
+     "잘 안 들릴 때"
+    ],
+    [
+     "Sorry, I didn't catch that.",
+     "죄송해요, 잘 못 알아들었어요.",
+     "쏘리, 아이 디든트 캐치 댓.",
+     "다시 듣고 싶을 때"
+    ],
+    [
+     "Can we sit by the window?",
+     "창가 자리에 앉을 수 있을까요?",
+     "캔 위 싯 바이 더 윈도우?",
+     "좌석을 요청할 때"
+    ],
+    [
+     "I need to cancel my reservation.",
+     "예약을 취소해야 해요.",
+     "아이 니드 투 캔슬 마이 레저베이션.",
+     "예약 취소할 때"
+    ],
+    [
+     "Can I change it to eight?",
+     "여덟 시로 바꿀 수 있을까요?",
+     "캔 아이 체인지 잇 투 에잇?",
+     "예약 시간을 바꿀 때"
+    ],
+    [
+     "Thank you. See you tonight.",
+     "감사합니다. 오늘 밤에 뵐게요.",
+     "땡큐. 씨 유 투나잇.",
+     "전화를 끊을 때"
+    ]
+   ],
+   "r": [
+    [
+     "Good afternoon, Bella Restaurant.",
+     "안녕하세요, 벨라 레스토랑입니다.",
+     [
+      [
+       "Hello, I'd like to make a reservation.",
+       "여보세요, 예약하고 싶어요."
+      ],
+      [
+       "I'm just looking, thank you.",
+       "그냥 구경하는 거예요, 고마워요."
+      ],
+      [
+       "Where is the changing room?",
+       "탈의실이 어디예요?"
+      ]
+     ]
+    ],
+    [
+     "For how many people, and what time?",
+     "몇 분이고 몇 시로 해 드릴까요?",
+     [
+      [
+       "A table for four at seven.",
+       "일곱 시에 네 명 자리요."
+      ],
+      [
+       "I lost my ball over there.",
+       "저쪽에서 공을 잃어버렸어요."
+      ],
+      [
+       "Is breakfast included?",
+       "조식 포함인가요?"
+      ]
+     ]
+    ],
+    [
+     "May I have your name, please?",
+     "성함을 알려 주시겠어요?",
+     [
+      [
+       "My name is Kim, K-I-M.",
+       "제 이름은 김, K-I-M이에요."
+      ],
+      [
+       "I feel a little seasick.",
+       "뱃멀미가 좀 나요."
+      ],
+      [
+       "Two adult tickets, please.",
+       "어른 표 두 장 주세요."
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "w3bank",
+   "e": "🏦",
+   "n": "은행·환전",
+   "role": "은행 직원",
+   "s": [
+    [
+     "I'd like to change Korean won.",
+     "한국 원화를 바꾸고 싶어요.",
+     "아이드 라이크 투 체인지 코리안 원.",
+     "환전 창구에서"
+    ],
+    [
+     "What is today's exchange rate?",
+     "오늘 환율이 얼마예요?",
+     "왓 이즈 투데이즈 익스체인지 레이트?",
+     "환율을 물을 때"
+    ],
+    [
+     "Is there a service fee?",
+     "수수료가 있나요?",
+     "이즈 데어 어 서비스 피?",
+     "수수료를 확인할 때"
+    ],
+    [
+     "Could I have small bills, please?",
+     "작은 단위 지폐로 주시겠어요?",
+     "쿠드 아이 해브 스몰 빌즈, 플리즈?",
+     "잔돈으로 받고 싶을 때"
+    ],
+    [
+     "Where is the nearest ATM?",
+     "가장 가까운 현금인출기가 어디예요?",
+     "웨어 이즈 더 니어리스트 에이티엠?",
+     "ATM을 찾을 때"
+    ],
+    [
+     "The machine kept my card.",
+     "기계가 제 카드를 먹었어요.",
+     "더 머신 켑트 마이 카드.",
+     "ATM에서 카드가 안 나올 때"
+    ],
+    [
+     "Can I use this card here?",
+     "이 카드 여기서 쓸 수 있어요?",
+     "캔 아이 유즈 디스 카드 히어?",
+     "해외 카드 사용을 물을 때"
+    ],
+    [
+     "Please count it for me.",
+     "세어 주세요.",
+     "플리즈 카운트 잇 포 미.",
+     "돈을 확인받을 때"
+    ],
+    [
+     "I'd like to change it back.",
+     "다시 원래 돈으로 바꾸고 싶어요.",
+     "아이드 라이크 투 체인지 잇 백.",
+     "남은 돈을 재환전할 때"
+    ],
+    [
+     "Can I have a receipt, please?",
+     "영수증 주시겠어요?",
+     "캔 아이 해브 어 리싯, 플리즈?",
+     "영수증이 필요할 때"
+    ]
+   ],
+   "r": [
+    [
+     "Next, please. How can I help?",
+     "다음 분이요. 무엇을 도와드릴까요?",
+     [
+      [
+       "I'd like to change Korean won.",
+       "한국 원화를 바꾸고 싶어요."
+      ],
+      [
+       "That was a great shot!",
+       "정말 잘 치셨어요!"
+      ],
+      [
+       "Can I have a blanket?",
+       "담요 주실 수 있어요?"
+      ]
+     ]
+    ],
+    [
+     "How would you like your money?",
+     "돈은 어떻게 드릴까요?",
+     [
+      [
+       "Could I have small bills, please?",
+       "작은 단위 지폐로 주시겠어요?"
+      ],
+      [
+       "The water is too hot for me.",
+       "물이 저한테 너무 뜨거워요."
+      ],
+      [
+       "Which bus is ours?",
+       "우리 버스는 어느 거예요?"
+      ]
+     ]
+    ],
+    [
+     "Here you are. Anything else?",
+     "여기 있습니다. 더 필요하신 거 있으세요?",
+     [
+      [
+       "Can I have a receipt, please?",
+       "영수증 주시겠어요?"
+      ],
+      [
+       "Is there a dining car?",
+       "식당칸이 있나요?"
+      ],
+      [
+       "We are a group of four.",
+       "저희는 네 명이에요."
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "w3fix",
+   "e": "🔧",
+   "n": "호텔 문제 해결",
+   "role": "호텔 프런트 직원",
+   "s": [
+    [
+     "There is no hot water.",
+     "뜨거운 물이 안 나와요.",
+     "데어 이즈 노 핫 워터.",
+     "샤워할 때 문제가 생기면"
+    ],
+    [
+     "The toilet doesn't flush.",
+     "변기 물이 안 내려가요.",
+     "더 토일렛 더즌트 플러시.",
+     "화장실 고장"
+    ],
+    [
+     "My room key doesn't work.",
+     "방 카드 키가 안 돼요.",
+     "마이 룸 키 더즌트 워크.",
+     "문이 안 열릴 때"
+    ],
+    [
+     "The room next door is very noisy.",
+     "옆방이 너무 시끄러워요.",
+     "더 룸 넥스트 도어 이즈 베리 노이지.",
+     "소음 때문에 잠을 못 잘 때"
+    ],
+    [
+     "Could I change my room?",
+     "방을 바꿀 수 있을까요?",
+     "쿠드 아이 체인지 마이 룸?",
+     "방을 옮기고 싶을 때"
+    ],
+    [
+     "The room hasn't been cleaned.",
+     "방 청소가 안 돼 있어요.",
+     "더 룸 해즌트 빈 클린드.",
+     "청소가 안 됐을 때"
+    ],
+    [
+     "Could I have an extra pillow?",
+     "베개 하나 더 주실래요?",
+     "쿠드 아이 해브 언 엑스트라 필로우?",
+     "베개가 더 필요할 때"
+    ],
+    [
+     "The TV is not working.",
+     "텔레비전이 안 나와요.",
+     "더 티비 이즈 낫 워킹.",
+     "TV 고장"
+    ],
+    [
+     "Can someone come up, please?",
+     "누가 좀 올라와 주실래요?",
+     "캔 썸원 컴 업, 플리즈?",
+     "직원을 방으로 부를 때"
+    ],
+    [
+     "Can I check out a little later?",
+     "조금 늦게 체크아웃해도 될까요?",
+     "캔 아이 체크 아웃 어 리틀 레이터?",
+     "늦은 체크아웃을 부탁할 때"
+    ]
+   ],
+   "r": [
+    [
+     "Front desk. How may I help you?",
+     "프런트입니다. 무엇을 도와드릴까요?",
+     [
+      [
+       "There is no hot water.",
+       "뜨거운 물이 안 나와요."
+      ],
+      [
+       "How much for one kilo?",
+       "1킬로에 얼마예요?"
+      ],
+      [
+       "I'm from Korea.",
+       "한국에서 왔어요."
+      ]
+     ]
+    ],
+    [
+     "I'm sorry. We'll send someone right away.",
+     "죄송합니다. 바로 사람을 보내 드릴게요.",
+     [
+      [
+       "Thank you. I'll wait in my room.",
+       "감사합니다. 방에서 기다릴게요."
+      ],
+      [
+       "Can I pay by card?",
+       "카드로 계산해도 돼요?"
+      ],
+      [
+       "Is this on sale?",
+       "이거 세일 중이에요?"
+      ]
+     ]
+    ],
+    [
+     "Is there anything else?",
+     "다른 필요하신 건 없으세요?",
+     [
+      [
+       "Could I have an extra pillow?",
+       "베개 하나 더 주실래요?"
+      ],
+      [
+       "One more, please.",
+       "한 장 더 부탁해요."
+      ],
+      [
+       "How long is the massage?",
+       "마사지는 얼마나 걸려요?"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "w3photo",
+   "e": "🤳",
+   "n": "사진·SNS",
+   "role": "사진 찍어 주는 여행객",
+   "s": [
+    [
+     "Could you take one more, please?",
+     "한 장만 더 찍어 주실래요?",
+     "쿠드 유 테이크 원 모어, 플리즈?",
+     "사진을 한 번 더 부탁할 때"
+    ],
+    [
+     "Please get the tower in the background.",
+     "뒤에 탑이 나오게 찍어 주세요.",
+     "플리즈 겟 더 타워 인 더 백그라운드.",
+     "배경을 부탁할 때"
+    ],
+    [
+     "Just press this button.",
+     "이 버튼만 누르시면 돼요.",
+     "저스트 프레스 디스 버튼.",
+     "카메라 사용법을 알려 줄 때"
+    ],
+    [
+     "Can you take it vertically?",
+     "세로로 찍어 주실래요?",
+     "캔 유 테이크 잇 버티컬리?",
+     "사진 방향을 부탁할 때"
+    ],
+    [
+     "Shall I take one for you?",
+     "제가 찍어 드릴까요?",
+     "쉘 아이 테이크 원 포 유?",
+     "다른 여행객에게 먼저 제안할 때"
+    ],
+    [
+     "Say cheese!",
+     "치즈 하세요!",
+     "세이 치즈!",
+     "사진 찍기 직전에"
+    ],
+    [
+     "Is it okay to use flash?",
+     "플래시 써도 괜찮아요?",
+     "이즈 잇 오케이 투 유즈 플래시?",
+     "실내에서 촬영할 때"
+    ],
+    [
+     "Can we take a photo together?",
+     "같이 사진 찍어도 될까요?",
+     "캔 위 테이크 어 포토 투게더?",
+     "현지인과 함께 찍고 싶을 때"
+    ],
+    [
+     "I'll send it to my family.",
+     "가족에게 보낼 거예요.",
+     "아일 센드 잇 투 마이 패밀리.",
+     "사진을 어디 쓸지 말할 때"
+    ],
+    [
+     "Are you on Instagram?",
+     "인스타그램 하세요?",
+     "아 유 온 인스타그램?",
+     "새 친구와 연락처를 나눌 때"
+    ]
+   ],
+   "r": [
+    [
+     "Would you like me to take your picture?",
+     "사진 찍어 드릴까요?",
+     [
+      [
+       "Yes, please. Just press this button.",
+       "네, 부탁해요. 이 버튼만 누르시면 돼요."
+      ],
+      [
+       "I can't eat shrimp.",
+       "새우를 못 먹어요."
+      ],
+      [
+       "My flight was canceled.",
+       "제 비행기가 취소됐어요."
+      ]
+     ]
+    ],
+    [
+     "How's this? Is it good?",
+     "이렇게요? 괜찮아요?",
+     [
+      [
+       "Please get the tower in the background.",
+       "뒤에 탑이 나오게 찍어 주세요."
+      ],
+      [
+       "Do you take cash only?",
+       "현금만 받아요?"
+      ],
+      [
+       "What is the Wi-Fi password?",
+       "와이파이 비밀번호가 뭐예요?"
+      ]
+     ]
+    ],
+    [
+     "Here you go. That's a lovely shot!",
+     "여기요. 정말 잘 나왔어요!",
+     [
+      [
+       "Thank you! Shall I take one for you?",
+       "고마워요! 제가 찍어 드릴까요?"
+      ],
+      [
+       "I have a stomachache.",
+       "배가 아파요."
+      ],
+      [
+       "Where is the checkout counter?",
+       "계산대가 어디예요?"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "w3lost",
+   "e": "🧳",
+   "n": "분실물 센터",
+   "role": "분실물 센터 직원",
+   "s": [
+    [
+     "I left my bag on the bus.",
+     "버스에 가방을 두고 내렸어요.",
+     "아이 레프트 마이 백 온 더 버스.",
+     "물건을 두고 내렸을 때"
+    ],
+    [
+     "Where is the lost and found?",
+     "분실물 센터가 어디예요?",
+     "웨어 이즈 더 로스트 앤 파운드?",
+     "분실물 센터를 찾을 때"
+    ],
+    [
+     "I can't find my phone.",
+     "제 휴대폰을 못 찾겠어요.",
+     "아이 캔트 파인드 마이 폰.",
+     "휴대폰을 잃어버렸을 때"
+    ],
+    [
+     "It's a small black bag.",
+     "작은 검은색 가방이에요.",
+     "잇츠 어 스몰 블랙 백.",
+     "물건 모양을 설명할 때"
+    ],
+    [
+     "My passport is inside.",
+     "안에 여권이 들어 있어요.",
+     "마이 패스포트 이즈 인사이드.",
+     "중요한 물건을 알릴 때"
+    ],
+    [
+     "I lost it this morning.",
+     "오늘 아침에 잃어버렸어요.",
+     "아이 로스트 잇 디스 모닝.",
+     "잃어버린 시간을 말할 때"
+    ],
+    [
+     "Has anyone turned in an umbrella?",
+     "누가 우산 맡긴 거 있어요?",
+     "해즈 애니원 턴드 인 언 엄브렐라?",
+     "맡겨진 물건을 물을 때"
+    ],
+    [
+     "Please call me if you find it.",
+     "찾으면 전화 주세요.",
+     "플리즈 콜 미 이프 유 파인드 잇.",
+     "연락을 부탁할 때"
+    ],
+    [
+     "Here is my hotel phone number.",
+     "여기 제 호텔 전화번호예요.",
+     "히어 이즈 마이 호텔 폰 넘버.",
+     "연락처를 알려 줄 때"
+    ],
+    [
+     "Yes, that's mine! Thank you!",
+     "네, 그거 제 거예요! 고마워요!",
+     "예스, 댓츠 마인! 땡큐!",
+     "물건을 찾았을 때"
+    ]
+   ],
+   "r": [
+    [
+     "Hello. What did you lose?",
+     "안녕하세요. 무엇을 잃어버리셨어요?",
+     [
+      [
+       "I left my bag on the bus.",
+       "버스에 가방을 두고 내렸어요."
+      ],
+      [
+       "Say cheese!",
+       "치즈 하세요!"
+      ],
+      [
+       "Do you have decaf?",
+       "디카페인 있어요?"
+      ]
+     ]
+    ],
+    [
+     "What does it look like?",
+     "어떻게 생겼어요?",
+     [
+      [
+       "It's a small black bag.",
+       "작은 검은색 가방이에요."
+      ],
+      [
+       "Is there a show tonight?",
+       "오늘 밤에 공연이 있나요?"
+      ],
+      [
+       "How much is the green fee?",
+       "그린피가 얼마예요?"
+      ]
+     ]
+    ],
+    [
+     "Is this your bag?",
+     "이게 손님 가방인가요?",
+     [
+      [
+       "Yes, that's mine! Thank you!",
+       "네, 그거 제 거예요! 고마워요!"
+      ],
+      [
+       "Can I take this to go?",
+       "이거 포장돼요?"
+      ],
+      [
+       "Will it rain tomorrow?",
+       "내일 비가 올까요?"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "w3salon",
+   "e": "💅",
+   "n": "미용실·네일",
+   "role": "미용사",
+   "s": [
+    [
+     "I'd like a haircut, please.",
+     "머리를 자르고 싶어요.",
+     "아이드 라이크 어 헤어컷, 플리즈.",
+     "미용실에 들어가서"
+    ],
+    [
+     "Just a trim, please.",
+     "끝만 살짝 다듬어 주세요.",
+     "저스트 어 트림, 플리즈.",
+     "조금만 자를 때"
+    ],
+    [
+     "Not too short, please.",
+     "너무 짧지 않게 해 주세요.",
+     "낫 투 쇼트, 플리즈.",
+     "길이를 부탁할 때"
+    ],
+    [
+     "Can you make it like this photo?",
+     "이 사진처럼 해 주실 수 있어요?",
+     "캔 유 메이크 잇 라이크 디스 포토?",
+     "원하는 스타일을 보여 줄 때"
+    ],
+    [
+     "I'd like to dye my hair.",
+     "머리 염색을 하고 싶어요.",
+     "아이드 라이크 투 다이 마이 헤어.",
+     "염색할 때"
+    ],
+    [
+     "Please cover my gray hair.",
+     "흰머리를 가려 주세요.",
+     "플리즈 커버 마이 그레이 헤어.",
+     "새치 염색을 부탁할 때"
+    ],
+    [
+     "How long will it take?",
+     "얼마나 걸릴까요?",
+     "하우 롱 윌 잇 테이크?",
+     "시간을 물을 때"
+    ],
+    [
+     "I'd like a manicure, please.",
+     "손톱 관리 받고 싶어요.",
+     "아이드 라이크 어 매니큐어, 플리즈.",
+     "네일숍에서"
+    ],
+    [
+     "I'd like this color, please.",
+     "이 색으로 해 주세요.",
+     "아이드 라이크 디스 컬러, 플리즈.",
+     "매니큐어 색을 고를 때"
+    ],
+    [
+     "I love it. Thank you!",
+     "정말 마음에 들어요. 고마워요!",
+     "아이 러브 잇. 땡큐!",
+     "끝나고 만족할 때"
+    ]
+   ],
+   "r": [
+    [
+     "Hello! What can I do for you today?",
+     "안녕하세요! 오늘 어떻게 해 드릴까요?",
+     [
+      [
+       "I'd like a haircut, please.",
+       "머리를 자르고 싶어요."
+      ],
+      [
+       "Where is the life jacket?",
+       "구명조끼는 어디 있어요?"
+      ],
+      [
+       "Is this flight on time?",
+       "이 비행기 정시에 출발해요?"
+      ]
+     ]
+    ],
+    [
+     "How short would you like it?",
+     "얼마나 짧게 해 드릴까요?",
+     [
+      [
+       "Just a trim, please.",
+       "끝만 살짝 다듬어 주세요."
+      ],
+      [
+       "I need ten of these.",
+       "이걸로 열 개 필요해요."
+      ],
+      [
+       "Please count it for me.",
+       "세어 주세요."
+      ]
+     ]
+    ],
+    [
+     "All done. How do you like it?",
+     "다 됐어요. 마음에 드세요?",
+     [
+      [
+       "I love it. Thank you!",
+       "정말 마음에 들어요. 고마워요!"
+      ],
+      [
+       "There is no hot water.",
+       "뜨거운 물이 안 나와요."
+      ],
+      [
+       "I need to cancel my reservation.",
+       "예약을 취소해야 해요."
+      ]
+     ]
+    ]
+   ]
+  }
+ ]
+}
