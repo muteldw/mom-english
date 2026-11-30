@@ -135,12 +135,13 @@ load();
 if(!st.device){st.device=Math.random().toString(36).slice(2,8);save()}
 function nowKST(){const d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,19).replace('T',' ')}
 function uaShort(){const u=navigator.userAgent||'';return (/iPhone|iPad/.test(u)?'iPhone':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'PC':'기타')+(/KAKAOTALK/i.test(u)?'·카톡':/CriOS|Chrome/.test(u)?'·크롬':/SamsungBrowser/.test(u)?'·삼성':/Safari/.test(u)?'·사파리':'')}
+function postRemote(rec){const url=MANIFEST&&MANIFEST.logUrl;if(!url)return false;try{fetch(url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)}).catch(()=>{});return true}catch(e){return false}}
 function logEvent(event,detail){
  const rec={ts:nowKST(),name:st.name||'(이름없음)',device:st.device,event,detail:detail||'',version:MANIFEST?MANIFEST.version:'-',ua:uaShort()};
  st.log=(st.log||[]);st.log.push({t:rec.ts,e:event,d:rec.detail});if(st.log.length>300)st.log=st.log.slice(-300);save();
  const url=MANIFEST&&MANIFEST.logUrl;if(!url)return;
  try{fetch(url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)}).catch(()=>{})}catch(e){}}
-const EV={diff:'⚙️ 난이도 변경',pick:'📋 골라서 연습',open:'📱 접속',study:'📝 오늘의 연습 완료',role:'🎭 상황극 완료',newpack:'🆕 새 문장 시작',name:'✏️ 이름 설정'};
+const EV={fb:'💬 의견 보냄',diff:'⚙️ 난이도 변경',pick:'📋 골라서 연습',open:'📱 접속',study:'📝 오늘의 연습 완료',role:'🎭 상황극 완료',newpack:'🆕 새 문장 시작',name:'✏️ 이름 설정'};
 function askName(after){
  const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:30;padding:18px';
  d.innerHTML=`<div class="card pop" style="max-width:440px;width:100%"><h2>반가워요! 👋</h2><p style="margin:4px 0 10px">이름이나 별명을 알려 주세요.<br><span class="hint">예: 엄마, 이모, 영희</span></p>
@@ -233,11 +234,12 @@ function home(){
  <div class="card" id="tip" style="cursor:pointer"><span class="tag">오늘의 한마디 🔊</span>
   <div class="big-en" style="font-size:22px">${esc(tip.en)}</div><div class="ko">${esc(tip.ko)}</div><div class="pron">${esc(tip.pr)}</div></div>
  <div class="row"><button class="btn sec" id="pg">📒 진도·도장</button><button class="btn sec" id="set">⚙️ 설정</button></div>
+ <button class="btn sec" id="fbk" style="font-size:18px">💬 의견·불편한 점 보내기</button>
  <button class="btn sec" id="snd" style="font-size:18px">🔈 소리가 안 나요?</button>
  <button class="btn sec" id="ver" style="font-size:18px">📢 공지·업데이트 내역 <span class="hint">(현재 v${MANIFEST?esc(MANIFEST.version):'-'} · ${MANIFEST?esc(MANIFEST.updated):''})</span></button>`;
  bindNpcBubble();
  $('#go').onclick=()=>startSession();$('#rp').onclick=()=>rolePlay(nextRole().id);$('#rpl').onclick=roleList;$('#lib').onclick=()=>library();$('#dchip').onclick=settings;$('#pg').onclick=progress;$('#set').onclick=settings;
- $('#tip').onclick=()=>say(tip.en);$('#snd').onclick=soundHelp;$("#ver").onclick=showHistory;$("#vb").onclick=showHistory;const np=$('#np');if(np)np.onclick=()=>{logEvent('newpack',np.dataset.p);startSession(np.dataset.p)};
+ $('#tip').onclick=()=>say(tip.en);$('#snd').onclick=soundHelp;$('#fbk').onclick=feedback;$("#ver").onclick=showHistory;$("#vb").onclick=showHistory;const np=$('#np');if(np)np.onclick=()=>{logEvent('newpack',np.dataset.p);startSession(np.dataset.p)};
 }
 
 // ===================== 오늘의 연습 =====================
@@ -398,9 +400,10 @@ function finish(){
  ${lvUp?`<div class="card center pop" style="background:#f3ecff"><div style="font-size:46px">📈</div><b>난이도가 올라갔어요! ${DNAME[after]}</b><div class="hint">실력이 늘어서 조금 더 긴 문장과 말하기 문제가 나와요</div></div>`:''}
  <div class="card hint">💡 오늘 배운 문장은 내일, 3일 뒤, 일주일 뒤에 다시 나와요. 잊을 때쯤 다시 보는 게 오래 기억하는 비결이에요!</div>
  <button class="btn blue" id="rp">🎭 배운 걸로 상황극 해보기</button>
+ <button class="btn sec" id="fbk2" style="font-size:18px">💬 오늘 연습 어땠나요? 의견 보내기</button>
  <button class="btn sec" id="hm">🏠 처음으로</button>`;
  bindNpcBubble();npcSay(line);confetti();
- $('#rp').onclick=roleList;$('#hm').onclick=home;
+ $('#rp').onclick=roleList;$('#hm').onclick=home;$('#fbk2').onclick=feedback;
 }
 
 // ===================== 상황극 =====================
@@ -500,6 +503,31 @@ function progress(){const t=today();
    return `<div class="list-item"><button class="mini" data-s="${esc(s[0])}">🔊</button><div class="t"><b>${esc(s[0])}</b><div class="hint">${esc(s[1])}</div></div><span>${seen?'⭐'.repeat(Math.min(b,4))||'🌱':'🔒'}</span></div>`}).join('');
   l.querySelectorAll('.mini').forEach(m=>m.onclick=ev=>{ev.stopPropagation();say(m.dataset.s,{pitch:1})})});
 }
+
+// ===================== 의견 보내기 =====================
+const FBT=[['good','😊 좋아요'],['hard','😓 어려워요'],['bug','🐞 오류·고장'],['want','🙋 이런 문장 원해요'],['etc','💬 기타']];
+function feedback(){let type='good',stars=0;const draw=()=>{
+ app.innerHTML=`<div class="top"><button class="x" id="bk">←</button><h2 style="margin:0">💬 의견 보내기</h2></div>
+ ${npcBox(['We love to hear from you!','어떤 의견이든 좋아요. 보내 주시면 꼼꼼히 읽고 앱을 고칠게요!'])}
+ <div class="card"><b>어떤 의견인가요?</b><div class="seg" style="flex-wrap:wrap;margin-top:8px">${FBT.map(([k,l])=>`<button data-ft="${k}" class="${type===k?'sel':''}" style="flex:none;padding:10px 12px">${l}</button>`).join('')}</div>
+ <div style="margin-top:12px"><b>앱 점수</b> <span class="hint">(선택)</span></div><div style="font-size:36px;letter-spacing:4px">${[1,2,3,4,5].map(i=>`<span data-st="${i}" style="cursor:pointer">${i<=stars?'⭐':'☆'}</span>`).join('')}</div></div>
+ <div class="card"><b>내용</b><textarea id="fbt" rows="5" maxlength="500" placeholder="예) 소리가 너무 빨라요 / 골프장 영어도 넣어 주세요" style="width:100%;font-size:19px;padding:12px;border-radius:14px;border:2px solid var(--line);margin-top:8px;font-family:inherit">${esc(draft)}</textarea>
+ <button class="btn" id="fsend">📨 보내기</button><div id="fres"></div></div>
+ ${(st.fb||[]).length?`<div class="card"><b>내가 보낸 의견</b>${st.fb.slice().reverse().slice(0,10).map(f=>`<div class="list-item" style="padding:8px 0;align-items:flex-start"><span class="hint" style="flex:none;width:92px">${esc(f.t.slice(5,16))}</span><span class="t">${(FBT.find(x=>x[0]===f.type)||['',''])[1]} ${f.stars?'⭐'+f.stars:''}<br>${esc(f.text)}</span></div>`).join('')}</div>`:''}`;
+ $('#bk').onclick=home;
+ const ta=$('#fbt');ta.oninput=()=>{draft=ta.value};
+ app.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{type=b.dataset.ft;draw()});
+ app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{stars=+b.dataset.st;draw()});
+ $('#fsend').onclick=()=>{const text=ta.value.trim();if(!text&&!stars){$('#fres').innerHTML='<div class="fb bad">내용을 적거나 점수를 눌러 주세요</div>';return}
+  const rec={kind:'feedback',ts:nowKST(),name:st.name||'(이름없음)',device:st.device,type:(FBT.find(x=>x[0]===type)||['',''])[1],stars,text,version:MANIFEST?MANIFEST.version:'-',ua:uaShort()};
+  st.fb=(st.fb||[]).concat({t:rec.ts,type,stars,text});save();draft='';
+  const sent=postRemote(rec);logEvent('fb',type);
+  if(sent){draw();$('#fres').innerHTML='<div class="fb ok">💌 보냈어요! 소중한 의견 고마워요</div>';confetti()}
+  else{const msg=`[엄마의 여행 영어 의견]\n${rec.name} · ${rec.type}${stars?' · ⭐'+stars:''}\n${text}\n(v${rec.version}, ${rec.ts})`;draw();
+   $('#fres').innerHTML=`<div class="fb ok" style="font-weight:400">📝 저장했어요. 아래 버튼으로 복사해서 <b>카톡으로 보내 주세요</b>.</div><button class="btn blue" id="fcp">📋 의견 복사하기</button>`;
+   $('#fcp').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('#fcp').textContent='✅ 복사됐어요! 카톡에 붙여넣기 하세요'}catch(e){$('#fcp').textContent='복사가 안 돼요 — 화면을 캡처해서 보내 주세요'}}}};
+ };draw()}
+let draft='';
 
 // ===================== 소리 도움말 =====================
 function soundHelp(){

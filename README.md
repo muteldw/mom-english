@@ -25,6 +25,9 @@
 - 앱이 `manifest.json`의 `logUrl`(Google Apps Script 웹 앱)로 접속·학습 이벤트를 보냄. 수집 스크립트: `tools/log-collector.gs`.
 - **manifest 수정 시 `logUrl` 필드는 그대로 유지할 것.**
 
+## 사용자 의견
+- 앱의 '💬 의견 보내기' → logUrl의 시트 `feedback` 탭(상태: 검토대기). 검토 후 상태를 '적용함/보류'로 바꾸고, 적용할 항목만 개발 요청.
+
 ## 매주 업데이트 절차
 1. `packs/w{N}.json` 추가 (N = 마지막 팩 주차 + 1)
 2. `manifest.json`: `packs`에 추가, `version` 마이너 +1 (1.1.0 → 1.2.0), `updated`, `notice`(id=version) 교체, `history` 맨 앞에 항목 추가

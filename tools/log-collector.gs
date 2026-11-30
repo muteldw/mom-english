@@ -14,7 +14,13 @@ function doPost(e) {
   }
   var d = {};
   try { d = JSON.parse(e.postData.contents); } catch (err) { d = { event: 'parse_error', detail: String(err) }; }
-  var names = { open: '접속', study: '오늘의 연습 완료', role: '상황극 완료', newpack: '새 문장 시작', name: '이름 설정' };
+  if (d.kind === 'feedback') {  // 사용자 의견 → 'feedback' 탭 (상태·메모 칸은 검토용)
+    var fb = ss.getSheetByName('feedback') || ss.insertSheet('feedback');
+    if (fb.getLastRow() === 0) { fb.appendRow(['받은 시각', '기기 시각(KST)', '이름', '종류', '점수', '내용', '버전', '기기·브라우저', '기기ID', '상태', '검토 메모']); fb.setFrozenRows(1); }
+    fb.appendRow([new Date(), d.ts || '', String(d.name || '').slice(0, 20), d.type || '', d.stars || '', String(d.text || '').slice(0, 500), d.version || '', d.ua || '', d.device || '', '검토대기', '']);
+    return ContentService.createTextOutput('ok');
+  }
+  var names = { fb: '의견 보냄', diff: '난이도 변경', pick: '골라서 연습', open: '접속', study: '오늘의 연습 완료', role: '상황극 완료', newpack: '새 문장 시작', name: '이름 설정' };
   sh.appendRow([new Date(), d.ts || '', String(d.name || '').slice(0, 20), d.device || '', names[d.event] || d.event || '',
                 String(d.detail || '').slice(0, 200), d.version || '', d.ua || '']);
   return ContentService.createTextOutput('ok');
