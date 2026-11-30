@@ -140,7 +140,7 @@ function logEvent(event,detail){
  st.log=(st.log||[]);st.log.push({t:rec.ts,e:event,d:rec.detail});if(st.log.length>300)st.log=st.log.slice(-300);save();
  const url=MANIFEST&&MANIFEST.logUrl;if(!url)return;
  try{fetch(url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)}).catch(()=>{})}catch(e){}}
-const EV={open:'📱 접속',study:'📝 오늘의 연습 완료',role:'🎭 상황극 완료',newpack:'🆕 새 문장 시작',name:'✏️ 이름 설정'};
+const EV={diff:'⚙️ 난이도 변경',pick:'📋 골라서 연습',open:'📱 접속',study:'📝 오늘의 연습 완료',role:'🎭 상황극 완료',newpack:'🆕 새 문장 시작',name:'✏️ 이름 설정'};
 function askName(after){
  const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:30;padding:18px';
  d.innerHTML=`<div class="card pop" style="max-width:440px;width:100%"><h2>반가워요! 👋</h2><p style="margin:4px 0 10px">이름이나 별명을 알려 주세요.<br><span class="hint">예: 엄마, 이모, 영희</span></p>
@@ -220,20 +220,23 @@ function home(){
   <div class="stat"><b>⭐ ${st.xp}</b><span>점수</span></div>
   <div class="stat"><b>📖 ${learned}</b><span>배운 문장/${ALL.length}</span></div>
  </div>
+ <div class="hint center" id="dchip" style="cursor:pointer">난이도: <b>${DNAME[curLevel()]}</b> ${!st.diff||st.diff==='auto'?'(자동 추천)':'(직접 설정)'} · 바꾸기 ›</div>
  <div class="card"><div style="display:flex;justify-content:space-between"><b>${lv.t}</b><span class="hint">${lv.next?'다음 등급까지 '+(lv.next-st.xp)+'점':'최고 등급!'}</span></div>
  <div class="prog"><i style="width:${pct}%"></i></div></div>
  ${stampedToday()
   ?`<div class="fb ok center">✅ 오늘 도장 받았어요! 내일 또 만나요</div><button class="btn sec" id="go">🔁 한 번 더 연습하기</button>`
   :`<button class="btn" id="go">▶ 오늘의 연습 시작<br><span style="font-size:16px;font-weight:400">10문장 · 약 10분 ${due?'(복습 '+Math.min(due,6)+'개 포함)':''}</span></button>`}
+ ${(()=>{const nx=ALL.find(x=>!st.cards[x.id]);if(!nx)return '<div class="hint center">🎉 모든 새 문장을 배웠어요! 복습 위주로 나와요</div>';const c=CATS.find(c=>c.id===nx.cat),p=PACKS.find(p=>p.id===nx.pack);return `<div class="hint center">▶ 이어서: ${p?p.week+'주차 ':''}${c.e} ${esc(c.n)} ${+nx.id.slice(c.id.length)+1}번째 문장부터</div>`})()}
  ${latestPackBtn()}
- <button class="btn blue" id="rp">🎭 상황극 대화하기<br><span style="font-size:16px;font-weight:400">${n.name}와(과) 실전처럼 대화</span></button>
+ ${(()=>{const rc=nextRole();return `<button class="btn blue" id="rp">🎭 오늘의 상황극: ${rc.e} ${esc(rc.n)}<br><span style="font-size:16px;font-weight:400">${n.name}가 ${esc(rc.role)} 역 · 접속할 때마다 새 대화</span></button>`})()}
+ <div class="row"><button class="btn sec" id="lib">📚 문장 목록·골라 연습</button><button class="btn sec" id="rpl">🎭 상황극 고르기</button></div>
  <div class="card" id="tip" style="cursor:pointer"><span class="tag">오늘의 한마디 🔊</span>
   <div class="big-en" style="font-size:22px">${esc(tip.en)}</div><div class="ko">${esc(tip.ko)}</div><div class="pron">${esc(tip.pr)}</div></div>
  <div class="row"><button class="btn sec" id="pg">📒 진도·도장</button><button class="btn sec" id="set">⚙️ 설정</button></div>
  <button class="btn sec" id="snd" style="font-size:18px">🔈 소리가 안 나요?</button>
  <button class="btn sec" id="ver" style="font-size:18px">📢 공지·업데이트 내역 <span class="hint">(현재 v${MANIFEST?esc(MANIFEST.version):'-'} · ${MANIFEST?esc(MANIFEST.updated):''})</span></button>`;
  bindNpcBubble();
- $('#go').onclick=startSession;$('#rp').onclick=roleList;$('#pg').onclick=progress;$('#set').onclick=settings;
+ $('#go').onclick=()=>startSession();$('#rp').onclick=()=>rolePlay(nextRole().id);$('#rpl').onclick=roleList;$('#lib').onclick=()=>library();$('#dchip').onclick=settings;$('#pg').onclick=progress;$('#set').onclick=settings;
  $('#tip').onclick=()=>say(tip.en);$('#snd').onclick=soundHelp;$("#ver").onclick=showHistory;$("#vb").onclick=showHistory;const np=$('#np');if(np)np.onclick=()=>{logEvent('newpack',np.dataset.p);startSession(np.dataset.p)};
 }
 
@@ -243,7 +246,9 @@ function startSession(focus){
  const t=today();
  const due=shuffle(ALL.filter(x=>st.cards[x.id]&&st.cards[x.id].due<=t)).slice(0,6);
  const pool=ALL.filter(x=>!st.cards[x.id]);const fp=focus?pool.filter(x=>x.pack===focus):[];
- const fresh=(fp.length?fp.concat(pool.filter(x=>x.pack!==focus)):pool).slice(0,10-due.length);
+ const L=curLevel();const ordered=fp.length?fp.concat(pool.filter(x=>x.pack!==focus)):pool;
+ // 현재 난이도 문장 우선 → 더 쉬운 것 → 더 어려운 것 (각각 원래 순서 유지 = 지난번 이어서)
+ const band=d=>d===L?0:d<L?1:2;const fresh=ordered.map((x,i)=>[band(sdiff(x)),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(z=>z[2]).slice(0,10-due.length);
  let items=due.map(x=>({x,isNew:false}));
  fresh.forEach(x=>items.push({x,isNew:true}));
  if(items.length<10){ // 다 배웠으면 낮은 단계부터 추가 복습
@@ -265,9 +270,12 @@ function nextCard(){
  const it=Q.items[Q.i];
  if(it.isNew&&!it.learned)return learnScreen(it);
  const box=cardBox(it.x.id);
- if(it.isNew||box===0)return qListen(it);
- if(box===1)return qBlank(it);
- if(box===2)return qRepeat(it);
+ const L=curLevel();let stage=it.isNew?0:box;
+ if(L===3&&!it.isNew)stage=Math.min(3,stage+1); // 어려움: 한 단계 빨리 말하기로
+ if(L===1)stage=Math.min(stage,2);               // 쉬움: 상황 말하기(최고 단계)는 생략
+ if(stage===0)return qListen(it);
+ if(stage===1)return qBlank(it);
+ if(stage===2)return qRepeat(it);
  return qSpeak(it);
 }
 function playBtns(en){return `<button class="play" data-say="${esc(en)}">🔊 듣기</button><button class="play slow" data-slow="${esc(en)}">🐢 천천히</button>`}
@@ -276,6 +284,7 @@ function bindPlay(){app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>
 
 // 0) 새 문장 배우기
 function learnScreen(it){const x=it.x,c=CATS.find(c=>c.id===x.cat);
+ if(!st.cards[x.id]){st.cards[x.id]={box:0,due:today(),first:nowKST()}}st.cards[x.id].seen=nowKST();save();
  app.innerHTML=header()+`
  <div class="card pop"><span class="tag">${c.e} ${c.n} · 새 문장</span>
  <div class="hint" style="margin-top:8px">상황: ${esc(x.sit)}</div>
@@ -295,7 +304,7 @@ function result(it,correct,detailHTML){
  const n=npc(),line=correct?rnd(n.good):rnd(n.bad);
  const x=it.x,t=today();
  const firstTry=!Q.retried[x.id];
- let c=st.cards[x.id]||{box:0,due:t};
+ let c=st.cards[x.id]||{box:0,due:t,first:nowKST()};c.seen=nowKST();c.n=(c.n||0)+1;
  if(firstTry){
   if(correct){c.box=Math.min(5,c.box+1);c.due=addDays(t,INT[c.box]);Q.right++;Q.xp+=10;st.xp+=10}
   else{c.box=Math.max(0,c.box-1);c.due=addDays(t,1);Q.wrong++;Q.xp+=2;st.xp+=2;
@@ -378,6 +387,7 @@ function finish(){
  const t=today(),n=npc();let newStamp=false;
  if(!st.days.includes(t)){newStamp=true;st.days.push(t);
   st.streak=(st.lastDay===addDays(t,-1))?st.streak+1:1;st.lastDay=t;st.xp+=20;Q.xp+=20}
+ const before=autoLevel();{const tt=Q.right+Q.wrong;if(tt){st.accHist=(st.accHist||[]).concat(Math.round(Q.right/tt*100)).slice(-10)}}const after=autoLevel();const lvUp=after>before&&(!st.diff||st.diff==='auto');
  st.sessions++;save();logEvent('study',`${Q.right}/${Q.right+Q.wrong} 정답, +${Q.xp}점, 연속 ${st.streak}일`);
  const line=rnd(n.end);const total=Q.right+Q.wrong;const acc=total?Math.round(Q.right/total*100):100;
  const msg=acc>=90?'완벽한 하루! 🏆':acc>=70?'아주 잘하셨어요! 👏':'꾸준함이 최고예요! 💪';
@@ -385,6 +395,7 @@ function finish(){
  ${npcBox(line)}
  ${newStamp?`<div class="card center pop"><div style="font-size:70px">💮</div><b>오늘의 도장 쾅!</b><div class="hint">🔥 ${st.streak}일 연속 출석 · 보너스 +20점</div></div>`:''}
  <div class="stats"><div class="stat"><b>${Q.right}</b><span>첫 번에 정답</span></div><div class="stat"><b>${acc}%</b><span>정답률</span></div><div class="stat"><b>+${Q.xp}</b><span>받은 점수</span></div></div>
+ ${lvUp?`<div class="card center pop" style="background:#f3ecff"><div style="font-size:46px">📈</div><b>난이도가 올라갔어요! ${DNAME[after]}</b><div class="hint">실력이 늘어서 조금 더 긴 문장과 말하기 문제가 나와요</div></div>`:''}
  <div class="card hint">💡 오늘 배운 문장은 내일, 3일 뒤, 일주일 뒤에 다시 나와요. 잊을 때쯤 다시 보는 게 오래 기억하는 비결이에요!</div>
  <button class="btn blue" id="rp">🎭 배운 걸로 상황극 해보기</button>
  <button class="btn sec" id="hm">🏠 처음으로</button>`;
@@ -393,15 +404,19 @@ function finish(){
 }
 
 // ===================== 상황극 =====================
+function nextRole(){ // 가장 적게 한 상황극 중, 마지막으로 한 것 다음 순서
+ const min=Math.min(...CATS.map(c=>st.role[c.id]||0));const li=CATS.findIndex(c=>c.id===st.lastRole);
+ for(let k=1;k<=CATS.length;k++){const c=CATS[(li+k+CATS.length)%CATS.length];if((st.role[c.id]||0)===min)return c}return CATS[0]}
 function roleList(){const n=npc();
  app.innerHTML=`<div class="top"><button class="x" id="bk">←</button><h2 style="margin:0">🎭 상황극 대화</h2></div>
  ${npcBox([`Let's talk! Pick a place.`,`${n.name}가 상대역을 맡아요. 장소를 골라 주세요!`])}
  ${PACKS.slice().reverse().map(p=>`<h2 style="font-size:19px;margin-top:16px">${esc(p.title)}</h2><div class="grid">${p.cats.map(id=>CATS.find(c=>c.id===id)).map(c=>`<button class="cat ${st.role[c.id]?'done':''}" data-c="${c.id}"><span class="e">${c.e}</span>${esc(c.n)}<br><span class="hint">${st.role[c.id]?'✅ '+st.role[c.id]+'회 성공':esc(c.role)+' 역'}</span></button>`).join('')}</div>`).join('')}
+ <button class="btn blue" id="rnd">🎲 아무거나 새 대화</button>
  <div class="card hint">⚙️ 설정에서 대화 상대(에밀리·토니·마리·데이비드)와 한글 뜻 보기를 바꿀 수 있어요.</div>`;
- bindNpcBubble();$('#bk').onclick=home;
+ bindNpcBubble();$('#bk').onclick=home;$('#rnd').onclick=()=>rolePlay(nextRole().id);
  app.querySelectorAll('.cat').forEach(b=>b.onclick=()=>rolePlay(b.dataset.c));
 }
-function rolePlay(cid){const c=CATS.find(x=>x.id===cid),n=npc(),turns=R[cid];let ti=0,miss=0;
+function rolePlay(cid){const c=CATS.find(x=>x.id===cid),n=npc(),turns=R[cid];let ti=0,miss=0;st.lastRole=cid;save();
  app.innerHTML=`<div class="top"><button class="x" id="bk">✕</button><b>${c.e} ${c.n} · ${n.name}(${c.role})</b></div>
  <div class="chat" id="chat"></div><div id="ctl"></div>`;
  $('#bk').onclick=roleList;
@@ -423,11 +438,48 @@ function rolePlay(cid){const c=CATS.find(x=>x.id===cid),n=npc(),turns=R[cid];let
  function done(){st.role[cid]=(st.role[cid]||0)+1;const bonus=miss===0?40:25;st.xp+=bonus;save();logEvent('role',`${c.n} (실수 ${miss}번)`);
   const e=rnd(n.end);
   ctl.innerHTML=`<div class="card center pop"><div style="font-size:56px">${miss===0?'🏆':'🎉'}</div><b>대화 성공!</b><div class="hint">${miss===0?'한 번도 안 틀렸어요! ':''}+${bonus}점</div></div>
-  <button class="btn" id="again">🔁 같은 상황 다시</button><button class="btn sec" id="other">다른 장소 고르기</button>`;
+  <button class="btn" id="other">➡️ 다음 새 상황극</button><button class="btn sec" id="again">🔁 같은 상황 다시</button>`;
   confetti();setTimeout(()=>addNpc(e[0],e[1]),200);
-  $('#again').onclick=()=>rolePlay(cid);$('#other').onclick=roleList}
+  $('#again').onclick=()=>rolePlay(cid);$('#other').onclick=()=>rolePlay(nextRole().id)}
  turn();
 }
+
+// ===================== 난이도 =====================
+const DNAME={1:'🌱 쉬움',2:'🌿 보통',3:'🌳 어려움'};
+function sdiff(x){const w=x.en.replace(/[.,!?]/g,'').split(/\s+/).length;return w<=4?1:w<=6?2:3}
+function autoLevel(){const cs=Object.values(st.cards);const mastered=cs.filter(c=>c.box>=2).length;
+ const h=(st.accHist||[]).slice(-5);const acc=h.length?h.reduce((a,b)=>a+b,0)/h.length:70;
+ if(mastered>=60&&acc>=85)return 3;if(mastered>=20&&acc>=65)return 2;return 1}
+function curLevel(){return st.diff&&st.diff!=='auto'?+st.diff:autoLevel()}
+function diffDots(d){return '●'.repeat(d)+'○'.repeat(3-d)}
+
+// ===================== 문장 목록 · 골라서 연습 =====================
+function startCustom(list){Q={items:list.map(x=>({x,isNew:!st.cards[x.id]})),i:0,right:0,wrong:0,xp:0,retried:{},custom:true};nextCard()}
+let LIB={q:'',f:'all',open:{}};
+function library(){const draw=()=>{
+ const q=LIB.q.trim().toLowerCase();
+ const match=x=>(!q||x.en.toLowerCase().includes(q)||x.ko.includes(LIB.q.trim()))&&(LIB.f==='all'||(LIB.f==='done'?!!st.cards[x.id]:LIB.f==='todo'?!st.cards[x.id]:/^d[123]$/.test(LIB.f)?sdiff(x)===+LIB.f[1]:x.pack===LIB.f));
+ const learned=Object.keys(st.cards).length;
+ const recent=Object.entries(st.cards).filter(([id,c])=>c.seen&&BYID[id]).sort((a,b)=>b[1].seen.localeCompare(a[1].seen)).slice(0,10);
+ app.innerHTML=`<div class="top"><button class="x" id="bk">←</button><h2 style="margin:0">📚 문장 목록</h2></div>
+ <div class="hint">배운 문장 ${learned} / 전체 ${ALL.length} · 상황을 눌러 펼치고 ▶로 골라서 연습해요</div>
+ <input id="sq" placeholder="🔍 영어나 한국어로 찾기 (예: 화장실)" value="${esc(LIB.q)}" style="width:100%;font-size:19px;padding:12px;border-radius:14px;border:2px solid var(--line);margin:10px 0;font-family:inherit">
+ <div class="seg" style="flex-wrap:wrap">${[['all','전체'],['done','배운 것'],['todo','안 배운 것'],['d1','🌱쉬움'],['d2','🌿보통'],['d3','🌳어려움'],...PACKS.map(p=>[p.id,p.week+'주차'])].map(([k,l])=>`<button data-f="${k}" class="${LIB.f===k?'sel':''}" style="flex:none;padding:8px 12px">${l}</button>`).join('')}</div>
+ ${!q&&LIB.f==='all'&&recent.length?`<div class="card"><b>🕘 최근에 한 문장</b>${recent.map(([id,c])=>row(BYID[id])).join('')}<button class="btn small" id="recent">▶ 최근 문장 다시 연습</button></div>`:''}
+ ${PACKS.slice().reverse().map(p=>{const cats=p.cats.map(id=>CATS.find(c=>c.id===id)).map(c=>({c,xs:ALL.filter(x=>x.cat===c.id&&match(x))})).filter(o=>o.xs.length);if(!cats.length)return '';
+  return `<h2 style="font-size:19px;margin-top:16px">${esc(p.title)}</h2>`+cats.map(({c,xs})=>{const done=xs.filter(x=>st.cards[x.id]).length,op=LIB.open[c.id]||!!q;
+   return `<div class="card" style="padding:12px 14px"><div style="display:flex;align-items:center;gap:8px;cursor:pointer" data-t="${c.id}"><span style="font-size:28px">${c.e}</span><b style="flex:1">${esc(c.n)} <span class="hint">${done}/${xs.length}</span></b><button class="btn small" data-go="${c.id}">▶ 연습</button><span>${op?'▲':'▼'}</span></div>${op?xs.map(row).join(''):''}</div>`}).join('')}).join('')}`;
+ $('#bk').onclick=home;
+ const sq=$('#sq');sq.oninput=()=>{LIB.q=sq.value;clearTimeout(sq._t);sq._t=setTimeout(()=>{draw();const n=$('#sq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},400)};
+ app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{LIB.f=b.dataset.f;draw()});
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-go]'))return;LIB.open[b.dataset.t]=!LIB.open[b.dataset.t];draw()});
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const xs=ALL.filter(x=>x.cat===b.dataset.go&&match(x));logEvent('pick',CATS.find(c=>c.id===b.dataset.go).n);startCustom(xs)});
+ app.querySelectorAll('[data-s]').forEach(m=>m.onclick=ev=>{ev.stopPropagation();say(m.dataset.s,{pitch:1})});
+ app.querySelectorAll('[data-one]').forEach(m=>m.onclick=ev=>{ev.stopPropagation();startCustom([BYID[m.dataset.one]])});
+ const rb=$('#recent');if(rb)rb.onclick=()=>startCustom(recent.map(([id])=>BYID[id]));
+ };
+ function row(x){const c=st.cards[x.id];return `<div class="list-item"><button class="mini" data-s="${esc(x.en)}">🔊</button><div class="t"><b>${esc(x.en)}</b><div class="hint"><span title="난이도" style="color:var(--pri)">${diffDots(sdiff(x))}</span> ${esc(x.ko)}${c&&c.seen?' · '+esc(c.seen.slice(5,10).replace('-','/'))+' 학습':''}</div></div><span style="font-size:15px">${c?('⭐'.repeat(Math.min(c.box,4))||'🌱'):'🔒'}</span><button class="mini" data-one="${x.id}" title="이 문장 연습">▶</button></div>`}
+ draw()}
 
 // ===================== 진도 =====================
 function progress(){const t=today();
@@ -494,6 +546,9 @@ function settings(){
  app.innerHTML=`<div class="top"><button class="x" id="bk">←</button><h2 style="margin:0">⚙️ 설정</h2></div>
  <div class="card"><b>대화 상대 고르기</b><div class="hint">칭찬·위로·상황극 상대역을 맡아요. 누르면 목소리를 들어볼 수 있어요.</div>
  ${Object.entries(NPCS).map(([k,v])=>`<div class="npcpick ${st.npc===k?'sel':''}" data-n="${k}"><div class="ava">${v.ava}</div><div><b>${v.name}</b>${st.npc===k?' ✅':''}<div class="hint">${v.desc}</div></div></div>`).join('')}</div>
+ <div class="card"><b>난이도</b><div class="hint">자동이면 배운 양·정답률에 따라 점점 어려워져요. 지금 자동 추천: ${DNAME[autoLevel()]}</div>
+ <div class="seg" style="margin-top:8px">${[['auto','🤖 자동'],['1','🌱 쉬움'],['2','🌿 보통'],['3','🌳 어려움']].map(([k,l])=>`<button data-d="${k}" class="${(st.diff||'auto')==k?'sel':''}">${l}</button>`).join('')}</div>
+ <div class="hint" style="margin-top:6px">쉬움: 짧은 문장·고르기 위주 / 보통: 빈칸·따라 말하기 / 어려움: 긴 문장·바로 말하기</div></div>
  <div class="card"><b>말하기 속도</b><div class="seg" style="margin-top:8px">${[[0.6,'🐢 아주 천천히'],[0.8,'🚶 천천히'],[1,'🏃 보통']].map(([r,l])=>`<button data-r="${r}" class="${st.rate==r?'sel':''}">${l}</button>`).join('')}</div></div>
  <div class="card"><b>상황극 한글 뜻 보기</b><div class="hint">익숙해지면 꺼서 영어만 듣고 도전해 보세요!</div><div class="seg" style="margin-top:8px"><button data-h="1" class="${st.hintKo?'sel':''}">보이기</button><button data-h="0" class="${!st.hintKo?'sel':''}">숨기기 (도전!)</button></div></div>
  <div class="card"><b>내 이름</b><div class="hint">지금: ${esc(st.name||'(없음)')} · 기록 공유 ${MANIFEST&&MANIFEST.logUrl?'켜짐':'꺼짐'}</div><button class="btn sec" id="nmch">✏️ 이름 바꾸기</button></div>
@@ -501,6 +556,7 @@ function settings(){
  <div class="card"><b>처음부터 다시</b><div class="hint">모든 진도와 도장이 지워져요.</div><button class="btn sec" id="rs" style="color:var(--bad)">${resetArm?'정말 지울까요? 한 번 더 누르면 삭제':'🗑️ 기록 초기화'}</button></div>`;
  $('#bk').onclick=home;$('#vh').onclick=showHistory;$('#nmch').onclick=()=>askName(draw);
  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{st.npc=b.dataset.n;save();draw();npcSay(rnd(npc().hi))});
+ app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st.diff=b.dataset.d;save();logEvent('diff',b.textContent);draw()});
  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{st.rate=+b.dataset.r;save();draw();say('Hello! Nice to meet you.',{pitch:1})});
  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{st.hintKo=b.dataset.h==='1';save();draw()});
  $('#rs').onclick=()=>{if(!resetArm){resetArm=true;draw();return}try{localStorage.removeItem(KEY)}catch(e){}load();home()};
