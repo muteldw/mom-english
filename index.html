@@ -330,9 +330,12 @@ function qListen(it){const x=it.x;
  const opts=shuffle([x,...others]);
  app.innerHTML=header()+`
  <div class="card center"><span class="tag">👂 듣고 뜻 고르기</span>
- <div style="margin:14px 0">${playBtns(x.en)}</div><div class="hint">소리를 듣고 알맞은 뜻을 골라 주세요</div></div>
+ <div style="margin:14px 0">${playBtns(x.en)}</div><div class="hint">소리를 듣고 알맞은 뜻을 골라 주세요</div>
+ <button class="btn small sec" id="peek" style="margin-top:10px">👀 문장·발음 보기</button>
+ <div id="peekbox" style="display:none;margin-top:8px"><div class="big-en" style="font-size:24px">${esc(x.en)}</div><div class="pron">${esc(x.pr)}</div></div></div>
  <div id="opts">${opts.map(o=>`<button class="opt" data-id="${o.id}">${esc(o.ko)}</button>`).join('')}</div><div id="res"></div>`;
  bindQuit();bindPlay();setTimeout(()=>say(x.en,{pitch:1}),300);
+ $('#peek').onclick=()=>{const bx=$('#peekbox'),on=bx.style.display==='none';bx.style.display=on?'block':'none';$('#peek').textContent=on?'🙈 문장·발음 숨기기':'👀 문장·발음 보기'};
  app.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.id===x.id;
   app.querySelectorAll('#opts .opt').forEach(o=>{o.disabled=true;if(o.dataset.id===x.id)o.classList.add('right')});if(!ok)b.classList.add('wrong');result(it,ok)});
 }
