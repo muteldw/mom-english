@@ -119,6 +119,13 @@ david:{ava:'🤵',name:'데이비드',desc:'런던 호텔 지배인 · 차분한
  huh:[["I beg your pardon?","실례지만, 다시 말씀해 주시겠어요?"],["I'm afraid I don't follow.","죄송하지만 이해를 못 했습니다."]],
  end:[["Splendid work today.","오늘 정말 훌륭하셨습니다."],["Until tomorrow!","내일 뵙겠습니다!"]]}};
 
+// 대사 추가분 + 겹치지 않게 돌려 쓰기 (같은 말이 연달아 나오지 않음)
+const NPC_EXTRA={"emily": {"hi": [["Welcome aboard!", "탑승을 환영해요!"], ["Nice to see you again!", "또 만나서 반가워요!"]], "good": [["Excellent!", "훌륭해요!"], ["Beautiful!", "아름다워요!"], ["Spot on!", "딱 맞았어요!"], ["Clear and natural!", "또렷하고 자연스러워요!"], ["I'm so proud of you!", "정말 자랑스러워요!"], ["Nicely done!", "잘했어요!"], ["You nailed it!", "완벽하게 해냈어요!"], ["Keep it up!", "계속 이렇게만 해요!"]], "bad": [["Let's try one more time.", "한 번만 더 해봐요."], ["Close! You'll get it.", "아깝다! 곧 될 거예요."], ["Mistakes help us learn.", "틀려야 배워요."], ["Take your time.", "천천히 하세요."]], "ack": [["Sure, here you go!", "네, 여기 있어요!"], ["Of course!", "물론이죠!"], ["Certainly!", "그럼요!"], ["Coming right up!", "바로 갖다 드릴게요!"], ["No problem at all.", "전혀 문제없어요."], ["Good choice!", "좋은 선택이에요!"], ["I'll take care of it.", "제가 처리할게요."], ["Got it, thank you!", "알겠어요, 고마워요!"], ["Absolutely!", "당연하죠!"], ["Perfect, thank you.", "좋아요, 감사합니다."]], "huh": [["Pardon me?", "네, 뭐라고요?"], ["I'm not sure what you mean.", "무슨 뜻인지 잘 모르겠어요."]], "end": [["Have a great flight!", "즐거운 비행 되세요!"], ["Great work today!", "오늘 정말 잘했어요!"]]}, "tony": {"hi": [["Yo! Ready to ride?", "안녕! 출발할 준비 됐어요?"]], "good": [["That's my buddy!", "역시 내 친구!"], ["Like a real New Yorker!", "진짜 뉴요커 같아요!"], ["Nailed it!", "제대로 했네요!"], ["Smooth!", "부드러워요!"], ["Big thumbs up!", "엄지 척!"], ["You're on fire!", "오늘 불타오르네요!"], ["Yes! That's it!", "그래요! 바로 그거!"]], "bad": [["Shake it off!", "털어버려요!"], ["Almost had it!", "거의 됐었는데!"], ["One more shot!", "한 번만 더!"], ["We all mess up!", "누구나 틀려요!"]], "ack": [["You got it!", "알겠어요!"], ["Sure thing!", "그럼요!"], ["Alright, let's go!", "좋아요, 가요!"], ["No problem!", "문제없어요!"], ["Okay, buckle up!", "좋아요, 안전벨트 매세요!"], ["Easy!", "쉽죠!"], ["Gotcha!", "알았어요!"], ["Cool, cool.", "좋아요, 좋아."], ["Deal!", "좋아요, 콜!"], ["Fair enough!", "그럴 만하죠!"]], "huh": [["Come again?", "다시 한 번요?"], ["Say what?", "뭐라고요?"]], "end": [["Catch you later!", "나중에 봐요!"], ["Keep it rolling tomorrow!", "내일도 계속 달려요!"]]}, "marie": {"hi": [["Welcome back, dear!", "다시 오셨네요!"]], "good": [["Bravo!", "브라보!"], ["Wonderful!", "멋져요!"], ["Perfect pronunciation!", "발음이 완벽해요!"], ["You make me smile!", "덕분에 웃음이 나요!"], ["Very elegant!", "아주 우아해요!"], ["Delightful!", "기분 좋아요!"], ["How lovely!", "정말 사랑스러워요!"]], "bad": [["No hurry, dear.", "서두르지 마세요."], ["Let's try together.", "같이 해봐요."], ["Almost, almost!", "거의, 거의 맞았어요!"]], "ack": [["Of course, dear!", "물론이죠!"], ["With pleasure!", "기꺼이요!"], ["Excellent choice!", "탁월한 선택이에요!"], ["Right away!", "바로 해 드릴게요!"], ["Lovely, thank you!", "좋아요, 고마워요!"], ["Mmm, good taste!", "음, 안목이 좋으시네요!"], ["I'll prepare it now.", "지금 준비할게요."], ["Wonderful!", "좋아요!"], ["Certainly!", "그럼요!"], ["Ah, très bien!", "아, 아주 좋아요!"]], "huh": [["Hmm? Again, please?", "음? 다시 한 번요?"], ["Oh, I didn't catch that.", "어머, 못 알아들었어요."]], "end": [["Au revoir!", "오 르부아!"], ["Come back tomorrow!", "내일 또 와요!"]]}, "david": {"hi": [["Lovely to see you, madam.", "뵙게 되어 반갑습니다."]], "good": [["Marvelous.", "놀랍습니다."], ["Impeccable.", "흠잡을 데가 없군요."], ["Quite right.", "정확합니다."], ["Well spoken.", "말씀을 잘하시는군요."], ["Most impressive.", "아주 인상적입니다."], ["Bravo.", "브라보."], ["Superb.", "최고입니다."]], "bad": [["A small slip.", "작은 실수일 뿐입니다."], ["Patience is a virtue.", "인내가 미덕이지요."], ["Almost there.", "거의 다 왔습니다."]], "ack": [["Certainly, madam.", "물론입니다."], ["Very good, madam.", "알겠습니다."], ["Right away.", "즉시 해 드리지요."], ["It would be my pleasure.", "기꺼이 해 드리겠습니다."], ["Of course.", "물론이지요."], ["Excellent choice, madam.", "탁월한 선택이십니다."], ["Consider it done.", "처리된 것으로 아십시오."], ["Splendid.", "훌륭합니다."], ["As you wish.", "원하시는 대로요."], ["Indeed.", "그렇고 말고요."]], "huh": [["Sorry, could you repeat that?", "죄송하지만 다시 말씀해 주시겠습니까?"]], "end": [["Good evening, madam.", "좋은 저녁 되십시오."], ["A fine effort today.", "오늘 훌륭한 노력이었습니다."]]}};
+Object.entries(NPC_EXTRA).forEach(([k,v])=>{const n=NPCS[k];if(!n)return;Object.entries(v).forEach(([t,a])=>{n[t]=(n[t]||[]).concat(a)})});
+const BAG={};
+function pick(n,type){const key=n.name+'|'+type;let arr=n[type]||n.good;let b=BAG[key];
+ if(!b||!b.length){b=shuffle(arr.map((_,i)=>i));if(BAG[key+'_last']!=null&&b.length>1&&b[0]===BAG[key+'_last'])b.push(b.shift());BAG[key]=b}
+ const i=b.shift();BAG[key+'_last']=i;return arr[i]}
 const LEVELS=[[0,'🌱 여행 새내기'],[100,'🧳 짐 싸는 중'],[250,'✈️ 공항 통과'],[500,'🗺️ 길 찾기 달인'],[800,'🍝 맛집 주문왕'],[1200,'🛍️ 쇼핑 고수'],[1800,'🌍 세계 여행자'],[2600,'👑 영어 할머니 여왕']];
 const INT=[0,1,2,4,7,15];
 let ALL=[],BYID={};
@@ -209,7 +216,7 @@ function home(){
  const learned=Object.keys(st.cards).length;
  // 오늘의 한마디 (날짜 고정)
  const seed=today().split('-').join('')%ALL.length;const tip=ALL[seed];
- const greet=rnd(n.hi);
+ const greet=pick(n,'hi');
  const streakAlive=st.lastDay===today()||st.lastDay===addDays(today(),-1);
  const pct=lv.next?Math.round((st.xp-lv.cur)/(lv.next-lv.cur)*100):100;
  app.innerHTML=`
@@ -303,7 +310,7 @@ function learnScreen(it){const x=it.x,c=CATS.find(c=>c.id===x.cat);
 
 // 공통 결과 처리
 function result(it,correct,detailHTML){
- const n=npc(),line=correct?rnd(n.good):rnd(n.bad);
+ const n=npc(),line=correct?pick(n,'good'):pick(n,'bad');
  const x=it.x,t=today();
  const firstTry=!Q.retried[x.id];
  let c=st.cards[x.id]||{box:0,due:t,first:nowKST()};c.seen=nowKST();c.n=(c.n||0)+1;
@@ -394,7 +401,7 @@ function finish(){
   st.streak=(st.lastDay===addDays(t,-1))?st.streak+1:1;st.lastDay=t;st.xp+=20;Q.xp+=20}
  const before=autoLevel();{const tt=Q.right+Q.wrong;if(tt){st.accHist=(st.accHist||[]).concat(Math.round(Q.right/tt*100)).slice(-10)}}const after=autoLevel();const lvUp=after>before&&(!st.diff||st.diff==='auto');
  st.sessions++;save();logEvent('study',`${Q.right}/${Q.right+Q.wrong} 정답, +${Q.xp}점, 연속 ${st.streak}일`);
- const line=rnd(n.end);const total=Q.right+Q.wrong;const acc=total?Math.round(Q.right/total*100):100;
+ const line=pick(n,'end');const total=Q.right+Q.wrong;const acc=total?Math.round(Q.right/total*100):100;
  const msg=acc>=90?'완벽한 하루! 🏆':acc>=70?'아주 잘하셨어요! 👏':'꾸준함이 최고예요! 💪';
  app.innerHTML=`<h1 class="center">${msg}</h1>
  ${npcBox(line)}
@@ -437,12 +444,12 @@ function rolePlay(cid){const c=CATS.find(x=>x.id===cid),n=npc(),turns=R[cid];let
   ctl.innerHTML=`<div class="hint" style="margin-top:6px">👇 어떻게 대답할까요? 고른 뒤 <b>소리 내어</b> 말해 보세요</div>`+opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.en)}${st.hintKo?`<small>${esc(o.ko)}</small>`:''}</button>`).join('');
   ctl.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];
    if(o.ok){ctl.innerHTML='';addMe(o.en);say(o.en,{pitch:1,end:()=>{
-     const g=rnd(n.good);setTimeout(()=>{addNpc(g[0],g[1]);ti++;setTimeout(()=>ti<turns.length?turn():done(),1600)},300)}});
+     const g=pick(n,'ack');setTimeout(()=>{addNpc(g[0],g[1]);ti++;setTimeout(()=>ti<turns.length?turn():done(),1600)},300)}});
     }else{miss++;b.classList.add('wrong');b.disabled=true;addMe(o.en);
-     const h=rnd(n.huh);setTimeout(()=>addNpc(h[0],h[1],'wrongb'),500)}
+     const h=pick(n,'huh');setTimeout(()=>addNpc(h[0],h[1],'wrongb'),500)}
   })}
  function done(){st.role[cid]=(st.role[cid]||0)+1;const bonus=miss===0?40:25;st.xp+=bonus;save();logEvent('role',`${c.n} (실수 ${miss}번)`);
-  const e=rnd(n.end);
+  const e=pick(n,'end');
   ctl.innerHTML=`<div class="card center pop"><div style="font-size:56px">${miss===0?'🏆':'🎉'}</div><b>대화 성공!</b><div class="hint">${miss===0?'한 번도 안 틀렸어요! ':''}+${bonus}점</div></div>
   <button class="btn" id="other">➡️ 다음 새 상황극</button><button class="btn sec" id="again">🔁 같은 상황 다시</button>`;
   confetti();setTimeout(()=>addNpc(e[0],e[1]),200);
@@ -586,7 +593,7 @@ function settings(){
  <div class="card"><b>앱 정보</b><div class="hint">버전 v${MANIFEST?esc(MANIFEST.version):'-'} · 업데이트 ${MANIFEST?esc(MANIFEST.updated):'-'} · 문장 ${ALL.length}개</div><button class="btn sec" id="vh">📢 업데이트 내역 보기</button></div>
  <div class="card"><b>처음부터 다시</b><div class="hint">모든 진도와 도장이 지워져요.</div><button class="btn sec" id="rs" style="color:var(--bad)">${resetArm?'정말 지울까요? 한 번 더 누르면 삭제':'🗑️ 기록 초기화'}</button></div>`;
  $('#bk').onclick=home;$('#vh').onclick=showHistory;$('#nmch').onclick=()=>askName(draw);
- app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{st.npc=b.dataset.n;save();draw();npcSay(rnd(npc().hi))});
+ app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{st.npc=b.dataset.n;save();draw();npcSay(pick(npc(),'hi'))});
  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st.diff=b.dataset.d;save();logEvent('diff',b.textContent);draw()});
  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{st.rate=+b.dataset.r;save();draw();say('Hello! Nice to meet you.',{pitch:1})});
  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{st.hintKo=b.dataset.h==='1';save();draw()});
